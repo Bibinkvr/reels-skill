@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>Cinema reels – cast &amp; places</title>
+<style>body{margin:0;background:#141414;color:#eee;font-family:-apple-system,Helvetica,sans-serif;display:flex;flex-wrap:wrap;gap:16px;padding:16px;justify-content:center}canvas{height:80vh;border-radius:8px;box-shadow:0 0 30px #000}#c{display:none}</style>
+</head><body>
+<!-- Open via the reel server (http://127.0.0.1:<port>/gallery.html) to see every cast preset and place.
+     ?save=1 also posts the posters to /frame (cover.png, cast.png, places.png). -->
+<canvas id="c" width="1080" height="1920"></canvas>
+<canvas id="cover" width="1080" height="1350"></canvas>
+<canvas id="cast" width="1080" height="1350"></canvas>
+<canvas id="places" width="1080" height="1350"></canvas>
+<script>window.AUDIO_B64 = "";</script>
+<script src="engine.js"></script>
+<script src="library.js"></script>
+<script src="face2.js"></script>
+<script src="cinema.js"></script>
+<script>
+'use strict';
+const CONFIG = { title: '', titleEn: '', subtitle: '', footer: '' };
+const tmp = document.createElement('canvas'); tmp.width = W; tmp.height = H; const T = tmp.getContext('2d');
+function grade(g, w, h) { g.save(); g.globalCompositeOperation = 'soft-light'; g.fillStyle = 'rgba(255,170,110,.18)'; g.fillRect(0, 0, w, h); g.globalCompositeOperation = 'source-over'; g.fillStyle = rg(g, w / 2, h / 2, Math.min(w, h) * .4, Math.max(w, h) * .8, [[0, 'rgba(15,6,4,0)'], [1, 'rgba(15,6,4,.6)']]); g.fillRect(0, 0, w, h); g.restore(); }
+function label(g, s, x, y, size = 30, col = '#fff6e0') { g.save(); g.font = `600 ${size}px Helvetica,Arial`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.shadowColor = 'rgba(0,0,0,.8)'; g.shadowBlur = 10; g.fillStyle = col; g.fillText(s, x, y); g.restore(); }
+function tile(g, dx, dy, dw, dh, sx, sy, sw, sh, r = 14) { g.save(); g.beginPath(); g.roundRect(dx, dy, dw, dh, r); g.clip(); g.drawImage(tmp, sx, sy, sw, sh, dx, dy, dw, dh); g.restore(); g.save(); g.beginPath(); g.roundRect(dx, dy, dw, dh, r); g.lineWidth = 3; g.strokeStyle = 'rgba(230,190,110,.55)'; g.stroke(); g.restore(); }
+const BGS = { stage: [stageBG, 26], room: [roomBG, 24], hosp: [hospitalBG, 24], garage: [garageBG, 20], church: [churchBG, 20], town: [townBG, 24], verandah: [verandaRainBG, 20], kitchen: [kitchenBG, 22] };
+function paint(look, bg, o = {}) { T.setTransform(1, 0, 0, 1, 0, 0); T.fillStyle = '#000'; T.fillRect(0, 0, W, H); const [fn, bl] = BGS[bg]; T.drawImage(cached('gb_' + bg, fn, bl), 0, 0); person2(T, 540, 760, 175, look, F({ open: 1 }, o)); }
+const CASTLIST = [['bride', 'Bride', 'stage', { smile: .5 }], ['groom', 'Groom', 'stage', { smile: .3 }], ['mother', 'Amma', 'room', { smile: .2, back: bunBack(540, 760, 175) }], ['father', 'Achan', 'room', {}],
+  ['nurse', 'Nurse', 'hosp', { smile: .2 }], ['mechanic', 'Mechanic', 'garage', { arms: 'fold' }], ['student', 'Student', 'church', { smile: .5 }], ['youngMan', 'Young man', 'town', { smile: .3 }],
+  ['grandpa', 'Appachan', 'verandah', { smile: .4 }], ['grandma', 'Ammachi', 'kitchen', { smile: .5, back: bunBack(540, 760, 175, HAIR.grey) }], ['gulfMan', 'Gulf returnee', 'town', { smile: .6 }], ['girl', 'Little girl', 'room', { smile: .9 }]];
+const PLACES = [['Wedding stage', stageBG], ['Home interior', roomBG], ['House in the rain', g => { rainHouseBG(g); rainFx(g, 3.3); }], ['Bus workshop', garageBG], ['Hospital', hospitalBG], ['Kitchen', kitchenBG],
+  ['Church', churchBG], ['Town at night', townBG], ['Crowd', crowdBG], ['Bedroom at night', bedroomBG], ['Veranda, rain', g => { verandaRainBG(g); rainFx(g, 1.7, 120, .35); }], ['Big number', g => bigNumber(g, 1, '₹25,000', '/ മാസം', { coin: 1 })]];
+function header(g, title, sub) { g.fillStyle = lg(g, 0, 0, 0, 200, [[0, '#3a0e18'], [1, '#22080e']]); g.fillRect(0, 0, 1080, 200); label(g, title, 540, 82, 64, '#f2d27a'); label(g, sub, 540, 148, 28, 'rgba(255,236,220,.85)'); }
+// cast sheet
+const cs = document.getElementById('cast').getContext('2d'); cs.fillStyle = '#22080e'; cs.fillRect(0, 0, 1080, 1350); header(cs, 'The Cast', 'flat cinematic people · one preset per character · reuse in every shot');
+CASTLIST.forEach(([k, name, bg, o], i) => { paint(CINE[k], bg, o); const col = i % 4, row = Math.floor(i / 4), x = 24 + col * 262, y = 220 + row * 372; tile(cs, x, y, 246, 356, 230, 360, 620, 900); label(cs, name, x + 123, y + 328, 26); });
+grade(cs, 1080, 1350);
+// places sheet
+const ps = document.getElementById('places').getContext('2d'); ps.fillStyle = '#22080e'; ps.fillRect(0, 0, 1080, 1350); header(ps, 'The Places', 'blur them for soft bokeh · rain, petals and big numbers on top');
+PLACES.forEach(([name, fn], i) => { T.setTransform(1, 0, 0, 1, 0, 0); T.fillStyle = '#000'; T.fillRect(0, 0, W, H); fn(T); const col = i % 3, row = Math.floor(i / 3), x = 24 + col * 348, y = 220 + row * 280; tile(ps, x, y, 336, 266, 0, 420, 1080, 855); label(ps, name, x + 168, y + 236, 26); });
+grade(ps, 1080, 1350);
+// cover
+const cv2 = document.getElementById('cover').getContext('2d');
+T.setTransform(1, 0, 0, 1, 0, 0); T.drawImage(cached('gb_stage', stageBG, 26), 0, 0); cv2.drawImage(tmp, 0, 250, 1080, 1350, 0, 0, 1080, 1350);
+[[CINE.father, 210, 600, 120, {}], [CINE.mother, 870, 600, 120, { back: bunBack(870, 600, 120) }], [CINE.nurse, 360, 760, 135, { smile: .3 }], [CINE.groom, 720, 760, 135, { smile: .3 }], [CINE.bride, 540, 840, 150, { smile: .5 }]].forEach(([lk, x, y, s, o]) => person2(cv2, x, y, s, lk, o));
+petalsFx(cv2, 2.2, 30);
+cv2.fillStyle = lg(cv2, 0, 0, 0, 300, [[0, 'rgba(25,6,10,.95)'], [1, 'rgba(25,6,10,0)']]); cv2.fillRect(0, 0, 1080, 300);
+cv2.fillStyle = lg(cv2, 0, 1050, 0, 1350, [[0, 'rgba(25,6,10,0)'], [.4, 'rgba(25,6,10,.9)'], [1, 'rgba(25,6,10,.98)']]); cv2.fillRect(0, 1050, 1080, 300);
+label(cv2, 'Cinema Reels', 540, 96, 84, '#f2d27a'); label(cv2, 'your idea → a Malayalam script → your voice → a 9:16 reel', 540, 170, 30, '#fff0e0');
+label(cv2, 'flat cinematic people  ·  jewel-toned places  ·  captions on top  ·  sound', 540, 1210, 28, '#f2d27a');
+grade(cv2, 1080, 1350);
+if (new URLSearchParams(location.search).has('save')) (async () => { for (const id of ['cover', 'cast', 'places']) { const b = await new Promise(r => document.getElementById(id).toBlob(r, 'image/png')); await fetch(`/frame?name=${id}.png`, { method: 'POST', body: b }); } document.title = 'saved'; })();
+</script>
+</body></html>
