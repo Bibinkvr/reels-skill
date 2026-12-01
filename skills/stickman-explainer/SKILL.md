@@ -58,6 +58,7 @@ Ask these core questions in one concise round (use `ask_question` if available, 
 2. **Which character(s) should host the explainer?**
    - Pick any 1 or more slots from `#1`–`#11` in the bundled 66-pose roster (you can pair two characters, e.g., `#2 Professor Einstein` teaching `#1 Paint-Style Tan Stickman`, or drop in `#11 Mr. Bean` for a `comic-reveal` cutaway!), **OR**
    - **Upload your own character image(s)** (`#12` — stickman, mascot, doodle, avatar, or cutout).
+   - For a named custom design, offer the five [additional character references](references/additional-characters.md). Use the supplied image for slot 12 when rendering.
 3. **Format & target duration?**
    - `16:9 YouTube` (1920×1080) or `9:16 Shorts / Reels / TikTok` (1080×1920) or `1:1 Square`
    - Target length: `30s Short`, `60s Deep Short`, `2–3 min Explainer`, or `Custom`

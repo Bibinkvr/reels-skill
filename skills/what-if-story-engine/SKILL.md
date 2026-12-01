@@ -59,6 +59,8 @@ First give a brief story summary, duration, aspect ratio, clip count, and compac
 Main character and essential supporting cast: hair silhouette, clothing colors, distinguishing features, and proportions.
 Starting location, palette, lighting direction, spatial layout, and key props.
 The story's rule: what causes each consequence and what does or does not change.
+When the user names a character from the [additional character references](references/additional-characters.md), use that design in the continuity guide and every clip where it appears.
+
 Keep the cast manageable. Give each recurring person an unmistakable visual identifier. Randomize designs between stories, never between clips of the same story.
 Plan the entire beginning, escalation, and ending before writing Clip 1. Longer stories must add meaningful developments, discoveries, setbacks, and consequences rather than repeat actions or stretch pauses. Do not resolve the story early and fill the remainder. Hypothetical events are fiction; do not present invented science as established fact.
 Write one separately copyable generation prompt for EACH 10-second clip. Number them Clip 1 of N, Clip 2 of N, and so on. Include the overall timeline range, such as 00:10–00:20, outside the prompt; use local 0–10-second timing inside it.

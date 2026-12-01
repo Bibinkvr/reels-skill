@@ -61,7 +61,7 @@ Use this skill for a narrated explanation of a topic, such as how compound inter
 
 > /stickman-explainer Explain compound interest to a beginner in a 45-second vertical video. Use the finance presenter and show how the balance grows.
 
-[Skill and setup](skills/stickman-explainer/README.md) · [Character preview](skills/stickman-explainer/resources/characters/roster_sheet.png) · [Sample animation source](skills/stickman-explainer/examples/demo_compound_interest.html) · [Original ZIP on Google Drive](https://drive.google.com/file/d/16FthxIuXum3rWiHalFMZhEvX5sHGS2sX/view?usp=drive_link)
+[Five additional character references](skills/stickman-explainer/references/additional-characters.md) · [Skill and setup](skills/stickman-explainer/README.md) · [Character preview](skills/stickman-explainer/resources/characters/roster_sheet.png) · [Sample animation source](skills/stickman-explainer/examples/demo_compound_interest.html) · [Original ZIP on Google Drive](https://drive.google.com/file/d/16FthxIuXum3rWiHalFMZhEvX5sHGS2sX/view?usp=drive_link)
 
 ## What-If Story Engine
 
