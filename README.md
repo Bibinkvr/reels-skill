@@ -1,6 +1,6 @@
 # Reels Skill
 
-A collection of 24 Malayalam reel styles and a Stickman Explainer skill for Claude Code, Google Antigravity, and other AI coding agents that can follow `SKILL.md` instructions. Give your agent a memory, folktale, or recipe to turn into a narrated Malayalam reel. Pick an illustrated style. The agent drafts spoken Malayalam narration, then uses your voice recording to time the shots and captions. Each style includes a working 1080 × 1920 canvas animation, a cast of characters, and a gallery of settings.
+A collection of 26 skills (24 Malayalam reel styles, Stickman Explainer, and What-If Story Engine) for Claude Code, Google Antigravity, and other AI coding agents that can follow `SKILL.md` instructions. Give your agent a memory, folktale, or recipe to turn into a narrated Malayalam reel. Pick an illustrated style. The agent drafts spoken Malayalam narration, then uses your voice recording to time the shots and captions. Each style includes a working 1080 × 1920 canvas animation, a cast of characters, and a gallery of settings.
 
 ![Four portrait frames showing the same demo in Blue Hour, Felt Clay, Ink Sketch, and Neon Dusk](docs/reel-styles.jpg)
 
@@ -62,6 +62,14 @@ Use this skill for a narrated explanation of a topic, such as how compound inter
 > /stickman-explainer Explain compound interest to a beginner in a 45-second vertical video. Use the finance presenter and show how the balance grows.
 
 [Skill and setup](skills/stickman-explainer/README.md) · [Character preview](skills/stickman-explainer/resources/characters/roster_sheet.png) · [Sample animation source](skills/stickman-explainer/examples/demo_compound_interest.html) · [Original ZIP on Google Drive](https://drive.google.com/file/d/16FthxIuXum3rWiHalFMZhEvX5sHGS2sX/view?usp=drive_link)
+
+## What-If Story Engine
+
+Plan a fictional animation from 30 seconds to 10 minutes long. Choose a duration, then supply a premise or pick from ten ideas. The skill writes a separate prompt for each silent ten-second clip, keeps characters and props consistent between clips, and supplies English narration timed to the action. Type `NEXT` after narration for a thumbnail prompt, five title ideas, and a video description.
+
+Use the installation commands above with `what-if-story-engine` in place of `bluehour-reels`. Start with `/what-if-story-engine`. When the agent asks for an idea, try “What if every missing sock came back with a clue about where it had been?”
+
+[Skill instructions](skills/what-if-story-engine/SKILL.md) · [Three-clip example](skills/what-if-story-engine/references/red-button.md)
 
 ## Style directory
 
