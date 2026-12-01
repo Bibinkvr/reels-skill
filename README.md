@@ -1,6 +1,6 @@
 # Reels Skill
 
-A collection of 24 agent skills for Claude Code, Google Antigravity, and other AI coding agents that can follow `SKILL.md` instructions. Give your agent a memory, folktale, or recipe to turn into a narrated Malayalam reel. Pick an illustrated style. The agent drafts spoken Malayalam narration, then uses your voice recording to time the shots and captions. Each style includes a working 1080 × 1920 canvas animation, a cast of characters, and a gallery of settings.
+A collection of 24 Malayalam reel styles and a Stickman Explainer skill for Claude Code, Google Antigravity, and other AI coding agents that can follow `SKILL.md` instructions. Give your agent a memory, folktale, or recipe to turn into a narrated Malayalam reel. Pick an illustrated style. The agent drafts spoken Malayalam narration, then uses your voice recording to time the shots and captions. Each style includes a working 1080 × 1920 canvas animation, a cast of characters, and a gallery of settings.
 
 ![Four portrait frames showing the same demo in Blue Hour, Felt Clay, Ink Sketch, and Neon Dusk](docs/reel-styles.jpg)
 
@@ -57,11 +57,11 @@ Reload the player after editing the story. Click **Record video** and keep the t
 
 ## Stickman Explainer 2.0
 
-[Download Stickman Explainer 2.0 from Google Drive](https://drive.google.com/file/d/16FthxIuXum3rWiHalFMZhEvX5sHGS2sX/view?usp=drive_link). This companion skill includes 11 presenters, 66 illustrated poses, and a sample animation explaining compound interest. It supports vertical, horizontal, and square videos.
+Use this skill for a narrated explanation of a topic, such as how compound interest works. Choose a horizontal (16:9), vertical (9:16), or square (1:1) video and a presenter from 11 characters with six poses each. Install the `stickman-explainer` folder using the same project-level commands above, substituting it for `bluehour-reels`.
 
-Extract the ZIP and copy the complete `stickman-explainer` folder into your project’s `.claude/skills/` directory for Claude Code or `.agents/skills/` for Google Antigravity. Open the project and try:
+> /stickman-explainer Explain compound interest to a beginner in a 45-second vertical video. Use the finance presenter and show how the balance grows.
 
-> /stickman-explainer Explain compound interest to a beginner in a 45-second vertical video using the finance presenter.
+[Skill and setup](skills/stickman-explainer/README.md) · [Character preview](skills/stickman-explainer/resources/characters/roster_sheet.png) · [Sample animation source](skills/stickman-explainer/examples/demo_compound_interest.html) · [Original ZIP on Google Drive](https://drive.google.com/file/d/16FthxIuXum3rWiHalFMZhEvX5sHGS2sX/view?usp=drive_link)
 
 ## Style directory
 
