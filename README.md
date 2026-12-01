@@ -1,14 +1,37 @@
 # Reels Skill
 
-Turn a memory, folktale, or recipe into a narrated Malayalam reel. Choose from 24 illustrated styles, write the narration in spoken Malayalam, then use a voice recording to time the shots and captions. Each style includes a working 1080 × 1920 canvas animation, a cast of characters, and a gallery of settings.
+A collection of 24 agent skills for Claude Code, Google Antigravity, and other AI coding agents that can follow `SKILL.md` instructions. Give your agent a memory, folktale, or recipe to turn into a narrated Malayalam reel. Pick an illustrated style. The agent drafts spoken Malayalam narration, then uses your voice recording to time the shots and captions. Each style includes a working 1080 × 1920 canvas animation, a cast of characters, and a gallery of settings.
 
 ![Four portrait frames showing the same demo in Blue Hour, Felt Clay, Ink Sketch, and Neon Dusk](docs/reel-styles.jpg)
 
 *The same beat from the bundled rain story, drawn by four different templates. The style directory below links to a full shot sequence for every look.*
 
+## Use a style with your AI agent
+
+Start with one style. From the root of the project where you want to make your reel, clone this collection:
+
+```sh
+git clone https://github.com/Bibinkvr/reels-skill.git
+```
+
+Run the command for your agent in that same project directory. Copy the whole style folder so the agent can read its references and run its templates.
+
+| Agent | Install Blue Hour in this project |
+| --- | --- |
+| Claude Code | `mkdir -p .claude/skills && cp -R reels-skill/skills/bluehour-reels .claude/skills/` |
+| Google Antigravity | `mkdir -p .agents/skills && cp -R reels-skill/skills/bluehour-reels .agents/skills/` |
+
+Open the project in your agent and try this prompt:
+
+> /bluehour-reels Write a short Malayalam narration about watching a football final with my father on our old TV. Wait for my voice recording before building the reel.
+
+Once the script sounds right, record it and give the MP3 to the agent in the same conversation. For another look, use the folder name from the style directory below. In an agent with workspace file access, you can also ask it to read `reels-skill/skills/bluehour-reels/SKILL.md` and follow the instructions. Producing the video requires shell and browser access.
+
+[Claude Code skills guide](https://code.claude.com/docs/en/skills) · [Antigravity skills guide](https://antigravity.google/docs/skills/)
+
 ## Try the Blue Hour demo
 
-From the repository root, run these commands in a shell with Bash and Ruby. The local server uses Ruby’s WEBrick gem. If Ruby reports that it cannot load `webrick`, run `gem install webrick` first.
+From the cloned collection’s root (`cd reels-skill`), run these commands in a shell with Bash and Ruby. The local server uses Ruby’s WEBrick gem. If Ruby reports that it cannot load `webrick`, run `gem install webrick` first.
 
 ```bash
 bash skills/bluehour-reels/scripts/new_reel.sh ./my-reel
