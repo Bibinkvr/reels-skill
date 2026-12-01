@@ -69,7 +69,7 @@ Plan a fictional animation from 30 seconds to 10 minutes long. Choose a duration
 
 Use the installation commands above with `what-if-story-engine` in place of `bluehour-reels`. Start with `/what-if-story-engine`. When the agent asks for an idea, try “What if every missing sock came back with a clue about where it had been?”
 
-[Skill instructions](skills/what-if-story-engine/SKILL.md) · [Three-clip example](skills/what-if-story-engine/references/red-button.md)
+[Skill instructions](skills/what-if-story-engine/SKILL.md) · [Three-clip example](skills/what-if-story-engine/references/red-button.md) · [The Shadow Swap — illustrated cast and storyboard](skills/what-if-story-engine/examples/the-shadow-swap.md)
 
 ## Style directory
 
