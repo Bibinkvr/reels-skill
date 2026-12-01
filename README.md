@@ -55,6 +55,14 @@ bash skills/bluehour-reels/scripts/new_reel.sh ./my-reel ./voice.mp3 8770
 
 Reload the player after editing the story. Click **Record video** and keep the tab visible until the reel ends. The server saves to `~/Downloads` by default. The player requests MP4 first and falls back to WebM when supported by the browser.
 
+## Stickman Explainer 2.0
+
+[Download Stickman Explainer 2.0 from Google Drive](https://drive.google.com/file/d/16FthxIuXum3rWiHalFMZhEvX5sHGS2sX/view?usp=drive_link). This companion skill includes 11 presenters, 66 illustrated poses, and a sample animation explaining compound interest. It supports vertical, horizontal, and square videos.
+
+Extract the ZIP and copy the complete `stickman-explainer` folder into your project’s `.claude/skills/` directory for Claude Code or `.agents/skills/` for Google Antigravity. Open the project and try:
+
+> /stickman-explainer Explain compound interest to a beginner in a 45-second vertical video using the finance presenter.
+
 ## Style directory
 
 | Style and instructions | Visual signature | Demo |
