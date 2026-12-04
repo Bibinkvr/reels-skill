@@ -1,6 +1,6 @@
 # Reels Skill
 
-A collection of 26 skills (24 Malayalam reel styles, Stickman Explainer, and What-If Story Engine) for Claude Code, Google Antigravity, and other AI coding agents that can follow `SKILL.md` instructions. Give your agent a memory, folktale, or recipe to turn into a narrated Malayalam reel. Pick an illustrated style. The agent drafts spoken Malayalam narration, then uses your voice recording to time the shots and captions. Each style includes a working 1080 × 1920 canvas animation, a cast of characters, and a gallery of settings.
+A collection of 27 skills (24 Malayalam reel styles, Stickman Explainer, What-If Story Engine, and NewsToon Documentary) for Claude Code, Google Antigravity, and other AI coding agents that can follow `SKILL.md` instructions. Give your agent a memory, folktale, or recipe to turn into a narrated Malayalam reel. Pick an illustrated style. The agent drafts spoken Malayalam narration, then uses your voice recording to time the shots and captions. Each style includes a working 1080 × 1920 canvas animation, a cast of characters, and a gallery of settings.
 
 ![Four portrait frames showing the same demo in Blue Hour, Felt Clay, Ink Sketch, and Neon Dusk](docs/reel-styles.jpg)
 
@@ -62,6 +62,16 @@ Use this skill for a narrated explanation of a topic, such as how compound inter
 > /stickman-explainer Explain compound interest to a beginner in a 45-second vertical video. Use the finance presenter and show how the balance grows.
 
 [Five additional character references](skills/stickman-explainer/references/additional-characters.md) · [Skill and setup](skills/stickman-explainer/README.md) · [Character preview](skills/stickman-explainer/resources/characters/roster_sheet.png) · [Sample animation source](skills/stickman-explainer/examples/demo_compound_interest.html) · [Original ZIP on Google Drive](https://drive.google.com/file/d/16FthxIuXum3rWiHalFMZhEvX5sHGS2sX/view?usp=drive_link)
+
+## NewsToon Documentary
+
+Use this skill for researched, landscape-format technology and digital-business documentaries. It adds a strict ten-stage workflow: trending categories, topic selection, sourced research, duration, script, materials, collection, video production (only after you write **start**), three original thumbnails, and timestamped revisions.
+
+The visual direction is premium 2D/2.5D character storytelling with painted environments, parallax, maps, data graphics, voice-synchronized scenes, and restrained sound design. Editorial rules prohibit sponsor segments, paid placements, affiliate links, product plugs, channel promotion, promotional end cards, and calls to action. Company and product marks may appear only as factual identifiers.
+
+Install it with the same project-level commands above, substituting `newstoon-documentary` for `bluehour-reels`. Start with `/newstoon-documentary`. The skill includes research, visual-language, production-pipeline, thumbnail, project-status, and anti-template-ledger references.
+
+[NewsToon Documentary skill](skills/newstoon-documentary/SKILL.md)
 
 ## What-If Story Engine
 
