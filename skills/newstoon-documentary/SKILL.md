@@ -40,7 +40,7 @@ Each stage ends with a direct next-step instruction. For stages 1–6 and 9–10
 
 1. Read this skill and its references: `references/editorial-research.md`, `references/visual-language.md`, `references/production-pipeline.md`, and `references/thumbnail-system.md`.
 2. Read the project's `02-videos/_ledger.md` and any existing `02-videos/<slug>/STATUS.md`.
-3. Inspect the included example source under `assets/example/` when present. Treat it as a calibration reference, not a layout to copy.
+3. If the source engine bundle is available alongside this skill, inspect its runnable example source and stills. Treat it as a calibration reference, not a layout to copy.
 4. Verify available runtime tools before promising renders: Node.js, npm, FFmpeg, Remotion dependencies, Python packages, browser availability, CPU/GPU, disk space, and network access.
 5. Record real measurements in `ENV-REPORT.md`. Never invent render speed or installation success. If setup is blocked, report the exact blocker and continue only with tasks that can be completed honestly.
 6. Create `02-videos/STATUS.md` with the current stage and project state.
